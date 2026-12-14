@@ -94,12 +94,11 @@ func (d *Deployer) Deploy(ctx context.Context, certPEM, privkeyPEM string) (*Dep
 	}
 
 	putBucketCustomDomainReq := &obssdk.PutBucketCustomDomainRequest{
-		CustomDomain:     d.config.Domain,
-		Name:             upres.CertName,
-		CertificateId:    upres.CertId,
-		Certificate:      certPEM,
-		CertificateChain: certPEM,
-		PrivateKey:       privkeyPEM,
+		CustomDomain:  d.config.Domain,
+		Name:          upres.CertName,
+		CertificateId: upres.CertId,
+		Certificate:   certPEM,
+		PrivateKey:    privkeyPEM,
 	}
 	_, err = d.sdkClient.PutBucketCustomDomainWithContext(ctx, putBucketCustomDomainReq)
 	d.logger.Debug("sdk request 'obs.PutBucketCustomDomain'", slog.String("params.bucket", d.config.Bucket), slog.String("params.customdomain", d.config.Domain))
